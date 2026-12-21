@@ -1,0 +1,80 @@
+
+PLAY [webserver:database] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host 'web' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'db' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+ok: [web]
+ok: [db]
+
+TASK [common : Install baseline utilities] *************************************
+changed: [web]
+changed: [db]
+
+TASK [common : Create service group] *******************************************
+changed: [web]
+changed: [db]
+
+TASK [common : Create service account] *****************************************
+changed: [db]
+changed: [web]
+
+TASK [common : Protect SSH directory] ******************************************
+changed: [db]
+changed: [web]
+
+PLAY [database] ****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db]
+
+TASK [database : Install Redis] ************************************************
+changed: [db]
+
+TASK [database : Configure Redis] **********************************************
+changed: [db]
+
+TASK [database : meta] *********************************************************
+
+RUNNING HANDLER [database : Restart Redis] *************************************
+changed: [db]
+
+TASK [database : Enable Redis] *************************************************
+ok: [db]
+
+PLAY [webserver] ***************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web]
+
+TASK [webserver : Install web stack from Ubuntu packages] **********************
+changed: [web]
+
+TASK [webserver : Create application directory] ********************************
+changed: [web]
+
+TASK [webserver : Deploy application] ******************************************
+changed: [web]
+
+TASK [webserver : Install Gunicorn unit] ***************************************
+changed: [web]
+
+TASK [webserver : Configure default Nginx site on dedicated lab VM] ************
+changed: [web]
+
+TASK [webserver : meta] ********************************************************
+
+RUNNING HANDLER [webserver : Restart Flask] ************************************
+changed: [web]
+
+RUNNING HANDLER [webserver : Reload Nginx] *************************************
+changed: [web]
+
+TASK [webserver : Enable web services] *****************************************
+changed: [web] => (item=flaskapp)
+ok: [web] => (item=nginx)
+
+PLAY RECAP *********************************************************************
+db                         : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web                        : ok=14   changed=12   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

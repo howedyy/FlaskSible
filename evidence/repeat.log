@@ -1,0 +1,71 @@
+
+PLAY [webserver:database] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host 'web' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'db' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+ok: [web]
+ok: [db]
+
+TASK [common : Install baseline utilities] *************************************
+ok: [web]
+ok: [db]
+
+TASK [common : Create service group] *******************************************
+ok: [db]
+ok: [web]
+
+TASK [common : Create service account] *****************************************
+ok: [web]
+ok: [db]
+
+TASK [common : Protect SSH directory] ******************************************
+ok: [db]
+ok: [web]
+
+PLAY [database] ****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db]
+
+TASK [database : Install Redis] ************************************************
+ok: [db]
+
+TASK [database : Configure Redis] **********************************************
+ok: [db]
+
+TASK [database : meta] *********************************************************
+
+TASK [database : Enable Redis] *************************************************
+ok: [db]
+
+PLAY [webserver] ***************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web]
+
+TASK [webserver : Install web stack from Ubuntu packages] **********************
+ok: [web]
+
+TASK [webserver : Create application directory] ********************************
+ok: [web]
+
+TASK [webserver : Deploy application] ******************************************
+ok: [web]
+
+TASK [webserver : Install Gunicorn unit] ***************************************
+ok: [web]
+
+TASK [webserver : Configure default Nginx site on dedicated lab VM] ************
+ok: [web]
+
+TASK [webserver : meta] ********************************************************
+
+TASK [webserver : Enable web services] *****************************************
+ok: [web] => (item=flaskapp)
+ok: [web] => (item=nginx)
+
+PLAY RECAP *********************************************************************
+db                         : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web                        : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

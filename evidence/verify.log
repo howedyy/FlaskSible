@@ -1,0 +1,16 @@
+
+PLAY [Verify the web stack from the controller] ********************************
+
+TASK [Read the page twice] *****************************************************
+ok: [web -> localhost] => (item=1)
+ok: [web -> localhost] => (item=2)
+
+TASK [Check title and increasing visit count] **********************************
+ok: [web] => {
+    "changed": false,
+    "msg": "Visits increased from 1 to 2"
+}
+
+PLAY RECAP *********************************************************************
+web                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

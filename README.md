@@ -58,3 +58,16 @@ Use -K for a shared sudo password. Omit it for passwordless sudo. The second dep
 ## 4. Capture the demonstration
 
 Record both play recaps and open http://192.168.254.21/ from Windows. Refresh twice and show the increasing number. For troubleshooting, check `sudo journalctl -u flaskapp -u nginx -n 40` on web and `sudo systemctl status redis-server` on db. Keep passwords and private keys out of recordings.
+
+## Verified lab run
+
+The controller ran Ubuntu 26.04 and Ansible Core 2.20.1. Both targets ran Ubuntu Server 24.04 with one CPU, 1024 MB RAM, a 12 GiB disk and Python 3.12. The lab used cloud-init to install only the controller public key on the two guests. Their ubuntu account had passwordless sudo. The private adapter was enp0s8. When using cloud-init, skip ssh-copy-id if the key is already authorized.
+
+The lab used HTTPS Ubuntu repositories because the HTTP mirror returned 403. Ansible Core and its controller dependencies were extracted locally from Ubuntu packages verified against apt metadata. The controller used ANSIBLE_TIMEOUT=90 and ANSIBLE_SSH_PIPELINING=True. The standard installation above is appropriate when apt works normally.
+
+| Host | Initial changes | Repeat changes | Failed | Unreachable |
+| --- | ---: | ---: | ---: | ---: |
+| db | 7 | 0 | 0 | 0 |
+| web | 12 | 0 | 0 | 0 |
+
+The verification play observed visits 1 and 2. Edge returned HTTP 200 for visits 3 and 4. An unauthenticated Redis PING returned NOAUTH. The evidence directory contains the original run logs, a formatted rendering of their recaps, and two browser screenshots. The deployment was temporary. Recreate the guests before testing the URL again.
