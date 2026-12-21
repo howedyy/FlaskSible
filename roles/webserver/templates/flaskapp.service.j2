@@ -1,0 +1,13 @@
+[Unit]
+Description=FlaskSible Gunicorn
+After=network.target
+
+[Service]
+User={{ app_user }}
+Group={{ app_user }}
+WorkingDirectory={{ app_dir }}
+ExecStart=/usr/bin/gunicorn --bind {{ app_bind }}:{{ app_port }} app:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

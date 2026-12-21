@@ -1,0 +1,8 @@
+bind 127.0.0.1 {{ redis_host }}
+protected-mode yes
+port {{ redis_port }}
+requirepass {{ redis_password }}
+supervised systemd
+daemonize no
+dir {{ redis_data_dir }}
+appendonly yes

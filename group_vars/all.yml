@@ -1,0 +1,15 @@
+app_user: flaskapp
+app_dir: /var/www/flask-app
+service_dir: /etc/systemd/system
+redis_dir: /etc/redis
+nginx_dir: /etc/nginx
+redis_host: "{{ hostvars[groups['database'][0]].ansible_host }}"
+redis_port: 6379
+redis_password: "{{ lookup('password', '~/.ansible/flasksible-redis length=40 chars=ascii_letters,digits') }}"
+http_port: 80
+app_port: 8000
+app_bind: 127.0.0.1
+app_title: Welcome to FlaskSible
+app_message: This page was deployed by Ansible.
+counter_label: Page visits
+redis_data_dir: /var/lib/redis

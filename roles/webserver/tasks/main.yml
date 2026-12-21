@@ -1,0 +1,39 @@
+---
+- name: Install web stack from Ubuntu packages
+  apt:
+    name: [nginx, python3-flask, python3-redis, gunicorn]
+- name: Create application directory
+  file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: '0750'
+- name: Deploy application
+  template:
+    src: app.py.j2
+    dest: "{{ app_dir }}/app.py"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: '0600'
+  no_log: true
+  notify: Restart Flask
+- name: Install Gunicorn unit
+  template:
+    src: flaskapp.service.j2
+    dest: "{{ service_dir }}/flaskapp.service"
+    mode: '0644'
+  notify: Restart Flask
+- name: Configure default Nginx site on dedicated lab VM
+  template:
+    src: nginx.conf.j2
+    dest: "{{ nginx_dir }}/sites-available/default"
+    mode: '0644'
+  notify: Reload Nginx
+- meta: flush_handlers
+- name: Enable web services
+  systemd:
+    name: "{{ item }}"
+    enabled: yes
+    state: started
+  loop: [flaskapp, nginx]

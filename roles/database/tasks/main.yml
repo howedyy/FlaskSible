@@ -1,0 +1,19 @@
+---
+- name: Install Redis
+  apt:
+    name: redis-server
+- name: Configure Redis
+  template:
+    src: redis.conf.j2
+    dest: "{{ redis_dir }}/redis.conf"
+    owner: redis
+    group: redis
+    mode: '0600'
+  no_log: true
+  notify: Restart Redis
+- meta: flush_handlers
+- name: Enable Redis
+  systemd:
+    name: redis-server
+    enabled: yes
+    state: started

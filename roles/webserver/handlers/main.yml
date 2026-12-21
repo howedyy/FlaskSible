@@ -1,0 +1,9 @@
+- name: Restart Flask
+  systemd:
+    daemon_reload: yes
+    name: flaskapp
+    state: restarted
+- name: Reload Nginx
+  systemd:
+    name: nginx
+    state: reloaded

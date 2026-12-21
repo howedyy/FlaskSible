@@ -1,0 +1,12 @@
+---
+- hosts: webserver:database
+  become: true
+  roles: [common]
+
+- hosts: database
+  become: true
+  roles: [database]
+
+- hosts: webserver
+  become: true
+  roles: [webserver]

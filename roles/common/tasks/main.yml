@@ -1,0 +1,25 @@
+---
+- name: Install baseline utilities
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+    name: [curl, git, python3, python3-pip]
+- name: Create service group
+  group:
+    name: "{{ app_user }}"
+    system: yes
+- name: Create service account
+  user:
+    name: "{{ app_user }}"
+    group: "{{ app_user }}"
+    system: yes
+    shell: /usr/sbin/nologin
+    create_home: yes
+  register: account
+- name: Protect SSH directory
+  file:
+    path: "{{ account.home }}/.ssh"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: '0700'

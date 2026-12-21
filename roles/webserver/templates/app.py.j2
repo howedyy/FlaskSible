@@ -1,0 +1,27 @@
+from flask import Flask, make_response
+from redis import Redis
+from html import escape
+
+app = Flask(__name__)
+db = Redis(host={{ redis_host | to_json }}, port={{ redis_port }}, password={{ redis_password | to_json }}, socket_timeout=3)
+title = escape({{ app_title | to_json }})
+message = escape({{ app_message | to_json }})
+label = escape({{ counter_label | to_json }})
+
+
+@app.route("/")
+def index():
+    visits = db.incr("flasksible:visits")
+    response = make_response(f"""<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>{title}</title>
+<style>
+body {{ margin:0; display:grid; min-height:100vh; place-items:center; background:#092633; color:#edf6f4; font:18px system-ui }}
+main {{ padding:6vw; border-left:4px solid #65ecc5 }}
+h1 {{ font-size:clamp(2rem,5vw,4rem); margin:0 }}
+p {{ color:#bbd1dc; margin-bottom:3rem }}
+strong {{ display:block; font-size:5rem; color:#65ecc5 }}
+</style>
+<main><h1>{title}</h1><p>{message}</p>{label}<strong>{visits}</strong></main></html>""")
+    response.headers["Cache-Control"] = "no-store"
+    return response

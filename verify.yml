@@ -1,0 +1,24 @@
+---
+- name: Verify the web stack from the controller
+  hosts: webserver
+  gather_facts: no
+  tasks:
+    - name: Read the page twice
+      uri:
+        url: "http://{{ ansible_host }}:{{ http_port }}/"
+        return_content: yes
+        use_proxy: no
+      delegate_to: localhost
+      register: pages
+      until: pages.status == 200
+      retries: 5
+      delay: 2
+      loop: [1, 2]
+    - name: Check title and increasing visit count
+      vars:
+        counts: "{{ pages.results | map(attribute='content') | map('regex_findall', '<strong>([0-9]+)</strong>') | list }}"
+      assert:
+        that:
+          - (app_title | e) in pages.results[0].content
+          - counts[1][0] | int > counts[0][0] | int
+        success_msg: "Visits increased from {{ counts[0][0] }} to {{ counts[1][0] }}"
