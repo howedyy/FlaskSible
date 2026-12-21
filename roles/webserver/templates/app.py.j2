@@ -15,13 +15,13 @@ def index():
     response = make_response(f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>{title}</title>
-<style>
+{% raw %}<style>
 body {{ margin:0; display:grid; min-height:100vh; place-items:center; background:#092633; color:#edf6f4; font:18px system-ui }}
 main {{ padding:6vw; border-left:4px solid #65ecc5 }}
 h1 {{ font-size:clamp(2rem,5vw,4rem); margin:0 }}
 p {{ color:#bbd1dc; margin-bottom:3rem }}
 strong {{ display:block; font-size:5rem; color:#65ecc5 }}
-</style>
+</style>{% endraw %}
 <main><h1>{title}</h1><p>{message}</p>{label}<strong>{visits}</strong></main></html>""")
     response.headers["Cache-Control"] = "no-store"
     return response
